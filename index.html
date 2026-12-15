@@ -88,11 +88,16 @@ header.s .mbtn{background:var(--sky);color:var(--ink)}
 .card.on h3{font-size:34px}.card.on p{max-height:120px;opacity:1;margin-top:14px}
 
 /* 03 overview */
-.stack{position:relative;height:420px}
+.stack{position:relative;height:390px}
 .st{position:absolute;display:flex;justify-content:space-between;align-items:flex-end;height:180px;border-radius:4px;padding:0 64px 16px 48px;transition:left .9s cubic-bezier(.22,.61,.36,1),width .9s cubic-bezier(.22,.61,.36,1),top .9s cubic-bezier(.22,.61,.36,1),background .9s,box-shadow .9s,padding .9s,opacity .45s ease,transform .45s ease;box-shadow:0 10px 30px rgba(20,40,90,.04);will-change:transform,opacity}
 .st.out{opacity:0;transform:translateY(-28px)}.st.nt,.st.nt *{transition:none!important}
 .st b{font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap;transition:font-size .9s cubic-bezier(.22,.61,.36,1),opacity .7s}
 .st b small{font-size:.34em;font-weight:600;color:var(--blue);margin-left:10px}
+.st.dual b{display:flex;gap:1.1em;align-items:flex-end}
+.st.dual b em{font-style:normal;display:flex;flex-direction:column;font-size:.82em}
+.st.dual b em i{font-style:normal;font-size:.2em;font-weight:600;color:#5E6B85;letter-spacing:0;margin-bottom:.45em}
+.st.dual b em strong{font-weight:700;display:flex;align-items:baseline}.st.dual b em small{font-size:.34em}
+.st.dual b em+em{padding-left:1.1em;border-left:1px solid rgba(47,123,255,.22)}
 .st span{width:300px;font-weight:500;transition:font-size .9s cubic-bezier(.22,.61,.36,1),opacity .7s}
 .st[data-lv="0"]{left:0;width:100%;top:0;z-index:6;align-items:center;padding-bottom:0;background:linear-gradient(90deg,#D6E5FF,#EEF3FB);box-shadow:0 10px 30px rgba(20,40,90,.08)}
 .st[data-lv="0"] b{font-size:88px}.st[data-lv="0"] span{font-size:22px}
@@ -385,6 +390,8 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
  .card h3,.card.on h3{font-size:24px}.card p{max-height:none;opacity:1;margin-top:10px}
  .stack{height:auto;display:grid;gap:12px}.st,.st[data-lv]{position:static;width:auto;height:auto;padding:22px 24px;align-items:center;background:linear-gradient(90deg,#D6E5FF,#EEF3FB)}
  .st[data-lv] b{font-size:48px;opacity:1}.st[data-lv] span{font-size:15px;opacity:1;width:auto;text-align:right}
+ .st[data-lv]{flex-wrap:wrap;gap:8px 16px}.st[data-lv] span{white-space:nowrap}
+ .st.dual{flex-direction:column;align-items:flex-start!important;gap:14px}.st.dual[data-lv] b{font-size:44px}.st.dual b em i{font-size:13px}.st.dual[data-lv] span{text-align:left}
  .row,.row.on{flex-direction:column;align-items:stretch;height:auto;padding:24px;gap:16px}.row .n{flex:none}.row .ph,.row.on .ph{width:100%;height:200px}.row .dt{flex:none}
  .row .ct,.row.on .ct{align-items:flex-start;text-align:left}.row .dt,.row.on .dt{max-height:none;opacity:1}.tags{margin-top:16px;padding-top:0}.row h3,.row.on h3{font-size:24px}
  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bcard,.cpair{grid-column:1/-1}.bcard{height:280px}.cpair{height:320px;gap:20px}.cert,.cert img,.cert .blank{width:170px;height:242px}.bcard.r0{order:0}.cpair.r0{order:1}.bcard.r1{order:2}.cpair.r1{order:3}.bcard.r2{order:4}.cpair.r2{order:5}.bcard.r3{order:6}.cpair.r3{order:7}.iph{order:8}
@@ -427,7 +434,7 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 
 <!-- 03 -->
 <section class="sec ovw" id="overview">
- <div class="scrolly" style="--n:6" data-n="6"><div class="pin"><div class="wrap"><div class="head rv"><div><div class="eb">Company Overview</div><h2 class="h2">데이터로 이커머스의<br><em>미래를 만듭니다</em></h2></div>
+ <div class="scrolly" style="--n:5" data-n="5"><div class="pin"><div class="wrap"><div class="head rv"><div><div class="eb">Company Overview</div><h2 class="h2">데이터로 이커머스의<br><em>미래를 만듭니다</em></h2></div>
   <div><p class="body">엘앤비(L&amp;B)는 2014년 설립 이후, 독자적인 데이터 분석 역량과<br>글로벌 물류 인프라를 결합하여 전 세계 시장에 K-라이프스타일을<br>전파하는 <b>글로벌 이커머스 전문 기업</b>입니다.</p><p class="body" style="margin-top:18px">자체 AI 리뷰 분석 시스템과 기업부설연구소를 통해 마켓 트렌드를<br>선제적으로 발굴하고, HASHI·VIOLETTO 등 독자 브랜드로<br>국내외 시장을 공략하고 있습니다.</p></div></div><div class="stack" id="stack"></div></div></div></div>
 </section>
 
@@ -567,13 +574,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let paths='';for(let i=0;i<26;i++)paths+=`<path d="M-10 ${150-i*3} C 100 ${60-i*2}, 220 ${210-i*5}, 470 ${40+i*2}" fill="none" stroke="url(#g)" stroke-width="1" opacity="${(.25+i/40).toFixed(2)}"/>`;
 const wave=`<svg viewBox="0 0 456 210" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#BFD8FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#E4EEFF"/></linearGradient><linearGradient id="wb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#EEF4FF"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="456" height="210" fill="url(#wb)"/>${paths}</svg>`;
 const IC={data:'<path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/>',globe:'<circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15"/>',tm:'<path d="M2 6h7M5.5 6v9M11 15V6l3 5 3-5v9"/>',cert:'<circle cx="10" cy="8" r="5"/><path d="M7 12l-1.5 6L10 16l4.5 2L13 12"/>'};
-const S=[['01.','데이터 기반 발굴','자체 AI 리뷰 분석과 정밀 데이터 엔진으로<br>검증된 니치 마켓을 발굴합니다.','data'],['02.','글로벌 물류 실행력','아마존 SEND, FBA, AWD 기반으로<br>미국·영국·일본에 안정적으로 공급합니다.','globe'],['03.','브랜드·IP 구축','독자적인 브랜드와 미국·국내 상표 등록,<br>특허를 보유한 IP 기반 이커머스 기업입니다.','tm'],['04.','인증 기반 성장체계','이노비즈·메인비즈·벤처·ISO 기반의<br>경영 시스템으로 지속 성장을 만듭니다.','cert']];
+const S=[['01.','데이터 기반 발굴','자체 AI 리뷰 분석과 정밀 데이터 엔진으로<br>검증된 니치 마켓을 발굴합니다.','data'],['02.','글로벌 물류 실행력','쿠팡, 아마존 기반으로<br>한국·미국·영국·일본에 안정적으로 공급합니다.','globe'],['03.','브랜드·IP 구축','독자적인 브랜드와 미국·국내 상표 등록,<br>특허를 보유한 IP 기반 이커머스 기업입니다.','tm'],['04.','인증 기반 성장체계','이노비즈·메인비즈·벤처·ISO 기반의<br>경영 시스템으로 지속 성장을 만듭니다.','cert']];
 const AR=['data','logi','ip','cert'];
 $('#cards').innerHTML=S.map((s,i)=>`<article class="card" data-i="${i}"><div class="art"><img src="art_${AR[i]}.jpg" alt=""></div><span class="no">${s[0]}</span><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#2F7BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[s[3]]}</svg></span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
 
 /* 03 overview */
-const OV=[['40.2','억원','2024 매출액'],['42.5','억원','2025 매출액'],['48.3','억원','2026 예상 매출액'],['9.4','억원','2024 수출액'],['US·UK·JP·KR','','아마존 글로벌 진출'],['2014','년+','업력']];
-$('#stack').innerHTML=OV.map((o,i)=>`<div class="st${o[0]?'':' tbd'}" data-o="${i}"><b>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</b><span>${o[2]}</span></div>`).join('');
+const OV=[['2014','년+','업력'],[['40.2','9.4'],'억원','2024 매출액 · 수출액'],[['42.5','7.2'],'억원','2025 매출액 · 수출액'],[['48.3','7.0'],'억원','2026 예상 매출액 · 수출액'],['US·UK·JP·KR','','아마존 글로벌 진출']];
+$('#stack').innerHTML=OV.map((o,i)=>Array.isArray(o[0])
+ ?`<div class="st dual" data-o="${i}"><b><em><i>매출액</i><strong>${o[0][0]}<small>${o[1]}</small></strong></em><em><i>수출액</i><strong>${o[0][1]}<small>${o[1]}</small></strong></em></b><span>${o[2]}</span></div>`
+ :`<div class="st" data-o="${i}"><b>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</b><span>${o[2]}</span></div>`).join('');
 
 /* 04 growth: line draws with scroll, dots pop, numbers count up */
 {const gch=$('#gch'),gw=$('#gchw'),ln=$('#gline'),lg=$('#gline-glow'),L=ln.getTotalLength();
@@ -663,7 +672,7 @@ scs.forEach(sc=>{const n=+sc.dataset.n,bar=sc.querySelector('.stepbar');if(bar)b
 const apply=(sc,s)=>{if(sc._s===s)return;sc._s=s;
  sc.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===s));
  sc.querySelectorAll('.stepbar i').forEach((e,i)=>e.classList.toggle('on',i===s));
- sc.querySelectorAll('.st').forEach(e=>setLv(e,(+e.dataset.o-s+6)%6));
+ sc.querySelectorAll('.st').forEach(e=>setLv(e,(+e.dataset.o-s+5)%5));
  if(sc.contains(stage)){if(mobile.matches)$('#big').textContent=String(s+1).padStart(2,'0');stage.querySelectorAll('.ce').forEach(c=>{const g=+c.dataset.g,k=Math.max(-2,Math.min(2,g-s)),[cx,cy]=CTR[k],n=GN[g];if(mobile.matches){c.style.left=CL(cx,n,+c.dataset.j)+'px';c.style.top=cy+'px';c.style.transform=`rotate(${CR(n,+c.dataset.j)}deg)`;c.style.opacity=COP[k]??0}})}
  if(sc.contains(stage)){const a=stage.querySelector('.tx[data-i="'+s+'"]');$('#txm').innerHTML='<div class="tx">'+a.innerHTML+'</div>'}
  if(sc.querySelector('#tl'))placeDet(s)};
